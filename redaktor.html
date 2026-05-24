@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Редактор материалов — Соловков Д. А.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0a1611;--ink-2:#0f2018;--emerald:#2e8a66;--emerald-br:#46c096;
+    --gold:#c79a4d;--gold-br:#e3bd72;--line:rgba(255,255,255,.10);
+    --t:#eef3ee;--t-mut:#9fb6aa;
+    --serif:"Playfair Display",Georgia,serif;--sans:"Golos Text",sans-serif;--mono:"JetBrains Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--sans);background:var(--ink);color:var(--t);line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--gold);color:var(--ink)}
+  a{color:var(--gold-br)}
+  .wrap{width:min(900px,92vw);margin:0 auto;padding-bottom:4rem}
+  header{border-bottom:1px solid var(--line);background:rgba(10,22,17,.85);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 0}
+  .brand{font-family:var(--serif);font-weight:700}
+  .back{color:var(--t-mut);font-size:.86rem}.back:hover{color:var(--gold-br)}
+
+  h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;margin:2.5rem 0 .4rem}
+  .lead{color:var(--t-mut);margin-bottom:2rem;max-width:60ch}
+
+  .steps{display:grid;gap:.6rem;margin-bottom:2.5rem}
+  .step{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+  .step .n{font-family:var(--mono);font-weight:700;color:var(--gold-br);min-width:24px}
+  .step b{font-weight:600}
+  .step small{color:var(--t-mut);display:block}
+
+  .card{border:1px solid var(--line);border-radius:18px;padding:1.8rem;background:rgba(255,255,255,.025);margin-bottom:1.6rem}
+  .card h2{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-bottom:1.2rem}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+  .fld{display:flex;flex-direction:column;gap:.4rem}
+  .fld.full{grid-column:1/-1}
+  label{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t-mut)}
+  input,select{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:11px;padding:.8rem 1rem;color:var(--t);font-family:var(--sans);font-size:.95rem;transition:.25s}
+  input:focus,select:focus{outline:none;border-color:var(--emerald-br)}
+  .hint{font-size:.78rem;color:var(--t-mut);margin-top:-.2rem}
+  .btn{font-family:var(--sans);font-weight:600;font-size:.92rem;cursor:pointer;padding:.85rem 1.5rem;border-radius:100px;border:1px solid transparent;transition:.25s;display:inline-flex;align-items:center;gap:.5rem}
+  .btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:var(--gold-br);transform:translateY(-2px)}
+  .btn-ghost{border-color:var(--line);color:var(--t)}.btn-ghost:hover{border-color:var(--emerald-br);color:var(--emerald-br)}
+  .btn-row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+
+  .list{display:grid;gap:.5rem;margin-top:1rem}
+  .li{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:11px;font-size:.9rem}
+  .li .g{font-family:var(--mono);font-size:.62rem;color:var(--t-mut);min-width:90px}
+  .li .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .li .del{cursor:pointer;color:#e08585;font-size:.8rem;border:1px solid rgba(224,133,133,.3);border-radius:8px;padding:.25rem .6rem;background:none;font-family:var(--sans)}
+  .li .del:hover{background:rgba(224,133,133,.12)}
+
+  .save-bar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--ink) 30%);padding:1.4rem 0;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  .ok{color:var(--emerald-br);font-size:.88rem}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <nav>
+      <span class="brand">Редактор материалов</span>
+      <a class="back" href="index.html">← На сайт</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Добавление материалов</h1>
+  <p class="lead">Здесь можно добавлять и убирать материалы без программирования. Заполните форму, нажмите «Добавить», затем скачайте обновлённый файл и загрузите его на сайт.</p>
+
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><b>Загрузите файл материала в облако</b><small>Положите .docx / .pdf в Яндекс.Диск или Google Диск, сделайте «доступ по ссылке» и скопируйте ссылку. (Либо используйте уже существующую ссылку на файл.)</small></div></div>
+    <div class="step"><span class="n">2</span><div><b>Заполните форму ниже и нажмите «Добавить»</b><small>Материал сразу появится в списке под формой.</small></div></div>
+    <div class="step"><span class="n">3</span><div><b>Нажмите «Скачать обновлённый materialy.js»</b><small>Браузер сохранит файл в «Загрузки».</small></div></div>
+    <div class="step"><span class="n">4</span><div><b>Загрузите этот файл на хостинг вместо старого</b><small>Если сайт на Netlify — просто перетащите папку заново. Материалы обновятся.</small></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Новый материал</h2>
+    <div class="row">
+      <div class="fld">
+        <label>Раздел</label>
+        <select id="selSection"></select>
+      </div>
+      <div class="fld">
+        <label>Группа / подраздел</label>
+        <select id="selGroup"></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="fld full">
+        <label>Название материала</label>
+        <input id="inTitle" type="text" placeholder="Например: 35. Задачи на смеси" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="fld">
+        <label>Подпись (необязательно)</label>
+        <input id="inNote" type="text" placeholder="Например: множественный выбор" />
+      </div>
+      <div class="fld">
+        <label>Ссылка на файл</label>
+        <input id="inUrl" type="text" placeholder="https://… или assets/файл.docx" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-gold" id="addBtn">＋ Добавить материал</button>
+      <span class="ok" id="addOk"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Материалы в выбранном разделе</h2>
+    <div class="list" id="list"></div>
+  </div>
+
+  <div class="save-bar">
+    <button class="btn btn-gold" id="saveBtn">⬇ Скачать обновлённый materialy.js</button>
+    <button class="btn btn-ghost" id="newGroupBtn">＋ Новая группа</button>
+    <span class="ok" id="saveOk"></span>
+  </div>
+</div>
+
+<script src="materialy.js"></script>
+<script>
+  const DATA = JSON.parse(JSON.stringify(window.MATERIALY)); // рабочая копия
+  const sel = document.getElementById('selSection');
+  const grp = document.getElementById('selGroup');
+  const listEl = document.getElementById('list');
+
+  function fillSections(){
+    sel.innerHTML = DATA.sections.map((s,i)=>`<option value="${i}">${s.title}</option>`).join('');
+    fillGroups();
+  }
+  function fillGroups(){
+    const s = DATA.sections[+sel.value];
+    grp.innerHTML = s.groups.map((g,i)=>`<option value="${i}">${g.name}</option>`).join('');
+    renderList();
+  }
+  function renderList(){
+    const s = DATA.sections[+sel.value];
+    let html = '';
+    s.groups.forEach((g,gi)=>{
+      g.items.forEach((it,ii)=>{
+        html += `<div class="li"><span class="g">${g.name}</span><span class="tt">${it.t}</span>
+          <button class="del" data-g="${gi}" data-i="${ii}">удалить</button></div>`;
+      });
+    });
+    listEl.innerHTML = html || '<div style="color:var(--t-mut)">Пока пусто — добавьте первый материал выше.</div>';
+    listEl.querySelectorAll('.del').forEach(b=>b.onclick=()=>{
+      const s2 = DATA.sections[+sel.value];
+      s2.groups[+b.dataset.g].items.splice(+b.dataset.i,1);
+      renderList();
+    });
+  }
+
+  sel.onchange = fillGroups;
+
+  document.getElementById('addBtn').onclick = ()=>{
+    const t = document.getElementById('inTitle').value.trim();
+    const url = document.getElementById('inUrl').value.trim();
+    const note = document.getElementById('inNote').value.trim();
+    if(!t || !url){ document.getElementById('addOk').textContent='Заполните название и ссылку'; document.getElementById('addOk').style.color='#e08585'; return; }
+    const item = note ? {t, note, url} : {t, url};
+    DATA.sections[+sel.value].groups[+grp.value].items.push(item);
+    document.getElementById('inTitle').value=''; document.getElementById('inUrl').value=''; document.getElementById('inNote').value='';
+    document.getElementById('addOk').style.color='var(--emerald-br)';
+    document.getElementById('addOk').textContent='Добавлено ✓ не забудьте скачать файл';
+    renderList();
+  };
+
+  document.getElementById('newGroupBtn').onclick = ()=>{
+    const name = prompt('Название новой группы / подраздела:');
+    if(!name) return;
+    DATA.sections[+sel.value].groups.push({name:name.trim(), items:[]});
+    fillGroups();
+  };
+
+  document.getElementById('saveBtn').onclick = ()=>{
+    const header = `/* =====================================================================
+   БАЗА МАТЕРИАЛОВ САЙТА — этот файл сгенерирован редактором.
+   Чтобы изменить материалы, откройте redaktor.html и нажмите «Скачать».
+   ===================================================================== */
+
+window.MATERIALY = `;
+    const body = JSON.stringify(DATA, null, 2) + ';\n';
+    const blob = new Blob([header + body], {type:'text/javascript;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'materialy.js';
+    a.click();
+    document.getElementById('saveOk').textContent = 'Файл сохранён в «Загрузки» → загрузите его на сайт';
+  };
+
+  fillSections();
+</script>
+</body>
+</html>

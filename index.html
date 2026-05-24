@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Соловков Дмитрий Андреевич — преподаватель биологии и химии</title>
+<meta name="description" content="Подготовка к ЕГЭ и поступлению в ведущие вузы по биологии и химии. Кандидат биологических наук, учитель высшей категории, стаж более 25 лет." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0a1611;
+    --ink-2:#0f2018;
+    --forest:#13362a;
+    --emerald:#2e8a66;
+    --emerald-br:#46c096;
+    --gold:#c79a4d;
+    --gold-br:#e3bd72;
+    --cream:#f6f1e6;
+    --paper:#fbf8f0;
+    --line-dark:rgba(255,255,255,.10);
+    --line-light:rgba(20,40,32,.12);
+    --t-dark:#eef3ee;
+    --t-dark-mut:#9fb6aa;
+    --t-light:#172821;
+    --t-light-mut:#5b6c63;
+    --serif:"Playfair Display",Georgia,serif;
+    --sans:"Golos Text",-apple-system,sans-serif;
+    --mono:"JetBrains Mono",monospace;
+    --r:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--ink);
+    color:var(--t-dark);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ---------- helpers ---------- */
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  .eyebrow{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;
+    text-transform:uppercase;display:inline-flex;align-items:center;gap:.7em;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- periodic tile ---------- */
+  .tile{
+    position:relative;border:1px solid var(--line-dark);border-radius:12px;
+    padding:.55rem .6rem .5rem;font-family:var(--mono);
+    background:rgba(255,255,255,.02);min-width:74px;
+  }
+  .tile .num{font-size:.6rem;opacity:.6}
+  .tile .sym{font-size:1.5rem;font-weight:700;line-height:1.1;letter-spacing:.02em}
+  .tile .nm{font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-top:.15rem}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    transition:background .4s,border-color .4s,padding .4s;
+    border-bottom:1px solid transparent;
+  }
+  header.stuck{background:rgba(10,22,17,.82);backdrop-filter:blur(14px);border-color:var(--line-dark)}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:1.15rem 0;transition:padding .4s}
+  header.stuck nav{padding:.8rem 0}
+  .brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-weight:700;font-size:1.05rem}
+  .brand .mark{
+    width:38px;height:38px;border:1px solid var(--gold);border-radius:9px;display:grid;place-items:center;
+    font-family:var(--mono);font-size:.62rem;color:var(--gold-br);position:relative;background:rgba(199,154,77,.07)
+  }
+  .brand .mark span{font-weight:700;font-size:1rem;letter-spacing:-.02em}
+  .brand .mark small{position:absolute;top:3px;left:5px;font-size:.42rem;opacity:.7}
+  .navlinks{display:flex;align-items:center;gap:2rem}
+  .navlinks a{font-size:.86rem;color:var(--t-dark-mut);transition:color .25s;position:relative}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--gold-br);transition:width .3s}
+  .navlinks a:hover{color:var(--t-dark)}
+  .navlinks a:hover::after{width:100%}
+  .btn{
+    font-family:var(--sans);font-weight:600;font-size:.86rem;cursor:pointer;
+    padding:.7rem 1.4rem;border-radius:100px;border:1px solid transparent;transition:.3s;display:inline-flex;align-items:center;gap:.5rem
+  }
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-gold:hover{background:var(--gold-br);transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(199,154,77,.6)}
+  .btn-ghost{border-color:var(--line-dark);color:var(--t-dark)}
+  .btn-ghost:hover{border-color:var(--emerald-br);color:var(--emerald-br)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+  .burger span{width:24px;height:2px;background:var(--t-dark);transition:.3s}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:8rem 0 4rem;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .hero-bg .g1{width:520px;height:520px;background:radial-gradient(circle,rgba(46,138,102,.55),transparent 70%);top:-120px;right:-80px}
+  .hero-bg .g2{width:460px;height:460px;background:radial-gradient(circle,rgba(199,154,77,.30),transparent 70%);bottom:-140px;left:-100px}
+  .grid-tex{position:absolute;inset:0;background-image:linear-gradient(var(--line-dark) 1px,transparent 1px),linear-gradient(90deg,var(--line-dark) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000,transparent);opacity:.5}
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;width:100%}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;letter-spacing:-.02em;margin:1.4rem 0 0}
+  .hero h1 em{font-style:italic;color:var(--gold-br)}
+  .hero .role{font-size:clamp(1rem,2vw,1.25rem);color:var(--t-dark-mut);margin-top:1.4rem;max-width:34ch}
+  .hero .role b{color:var(--emerald-br);font-weight:600}
+  .hero-cta{display:flex;gap:1rem;margin-top:2.4rem;flex-wrap:wrap}
+  .hero-tiles{display:flex;gap:.6rem;margin-top:2.6rem}
+  .hero-tiles .tile{animation:float 6s ease-in-out infinite}
+  .hero-tiles .tile:nth-child(2){animation-delay:-1.5s}
+  .hero-tiles .tile:nth-child(3){animation-delay:-3s}
+  .hero-tiles .tile:nth-child(4){animation-delay:-4.5s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  /* portrait */
+  .portrait-wrap{position:relative;justify-self:center}
+  .portrait{
+    width:clamp(240px,30vw,330px);aspect-ratio:3/4;border-radius:160px 160px 22px 22px;
+    background:
+      radial-gradient(circle at 50% 30%,rgba(70,192,150,.25),transparent 60%),
+      linear-gradient(160deg,var(--forest),var(--ink-2));
+    border:1px solid var(--line-dark);position:relative;overflow:hidden;
+    display:grid;place-items:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)
+  }
+  .portrait .initials{font-family:var(--serif);font-size:5rem;color:rgba(255,255,255,.14);font-weight:700}
+  .portrait .ph-note{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;color:var(--t-dark-mut);text-transform:uppercase;opacity:.7}
+  .ring{position:absolute;inset:-22px;border:1px dashed rgba(199,154,77,.4);border-radius:50%;animation:spin 38s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ring .dot{position:absolute;width:9px;height:9px;background:var(--gold-br);border-radius:50%;top:-5px;left:50%;box-shadow:0 0 14px var(--gold)}
+  .portrait-badge{
+    position:absolute;bottom:-18px;right:-18px;background:var(--gold);color:var(--ink);
+    border-radius:14px;padding:.7rem 1rem;font-family:var(--mono);font-size:.7rem;font-weight:700;
+    text-align:center;line-height:1.2;box-shadow:0 18px 40px -16px rgba(199,154,77,.7)
+  }
+  .portrait-badge b{display:block;font-size:1.4rem}
+
+  /* ---------- stats strip ---------- */
+  .stats{border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);background:var(--ink-2)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:2.4rem 1.5rem;text-align:center;border-right:1px solid var(--line-dark)}
+  .stat:last-child{border-right:none}
+  .stat .n{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3rem);font-weight:700;color:var(--gold-br);line-height:1}
+  .stat .l{font-size:.82rem;color:var(--t-dark-mut);margin-top:.6rem;letter-spacing:.02em}
+
+  /* ---------- generic section ---------- */
+  section.block{padding:7rem 0;position:relative}
+  .sec-head{max-width:640px;margin-bottom:3.2rem}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(2rem,4.4vw,3.2rem);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-top:1rem}
+  .sec-head p{color:var(--t-dark-mut);margin-top:1rem;font-size:1.02rem}
+
+  /* light section */
+  .light{background:var(--paper);color:var(--t-light)}
+  .light .eyebrow{color:var(--emerald)}
+  .light .sec-head p{color:var(--t-light-mut)}
+  .light .tile{border-color:var(--line-light);background:rgba(20,40,32,.02)}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .about-grid p{margin-bottom:1.1rem;color:var(--t-light-mut);font-size:1.04rem}
+  .about-grid p:first-of-type{font-size:1.18rem;color:var(--t-light);font-family:var(--serif);line-height:1.4}
+  .creds{display:flex;flex-direction:column;gap:1px;background:var(--line-light);border:1px solid var(--line-light);border-radius:var(--r);overflow:hidden}
+  .cred{background:var(--paper);padding:1.3rem 1.5rem;display:flex;gap:1.1rem;align-items:flex-start}
+  .cred .yr{font-family:var(--mono);font-size:.78rem;color:var(--emerald);font-weight:700;min-width:54px;padding-top:.15rem}
+  .cred .ct b{display:block;font-weight:600;margin-bottom:.15rem}
+  .cred .ct span{font-size:.9rem;color:var(--t-light-mut)}
+
+  /* ---------- materials ---------- */
+  .mat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .mat{
+    position:relative;border:1px solid var(--line-dark);border-radius:var(--r);padding:1.8rem;
+    background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0));
+    overflow:hidden;transition:.4s;display:flex;flex-direction:column;min-height:210px
+  }
+  .mat::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(46,138,102,.16),transparent 60%);opacity:0;transition:opacity .4s}
+  .mat:hover{transform:translateY(-6px);border-color:var(--emerald-br)}
+  .mat:hover::after{opacity:1}
+  .mat .ico{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line-dark);color:var(--emerald-br);margin-bottom:auto}
+  .mat h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;margin:1.4rem 0 .35rem}
+  .mat .sub{font-size:.9rem;color:var(--t-dark-mut)}
+  .mat .go{margin-top:1.1rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-br);display:flex;align-items:center;gap:.5rem;transition:gap .3s}
+  .mat:hover .go{gap:.9rem}
+  .mat .field{position:absolute;top:1.5rem;right:1.5rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t-dark-mut);opacity:.6}
+
+  /* ---------- programs ---------- */
+  .prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+  .prog{border:1px solid var(--line-light);border-radius:var(--r);padding:2.4rem;background:#fff;position:relative;overflow:hidden}
+  .prog .bar{position:absolute;top:0;left:0;width:5px;height:100%}
+  .prog.bio .bar{background:linear-gradient(var(--emerald),var(--emerald-br))}
+  .prog.chem .bar{background:linear-gradient(var(--gold),var(--gold-br))}
+  .prog .label{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--emerald)}
+  .prog.chem .label{color:var(--gold)}
+  .prog h3{font-family:var(--serif);font-size:2rem;font-weight:700;margin:.5rem 0 1rem}
+  .prog p{color:var(--t-light-mut);font-size:.98rem;margin-bottom:1rem}
+  .prog ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+  .prog li{font-family:var(--mono);font-size:.72rem;padding:.4rem .8rem;border:1px solid var(--line-light);border-radius:100px;color:var(--t-light)}
+
+  /* ---------- results ---------- */
+  .results{background:linear-gradient(180deg,var(--ink),var(--ink-2))}
+  .res-top{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:1.2rem}
+  .res-big{border:1px solid var(--line-dark);border-radius:var(--r);padding:2.2rem;background:rgba(255,255,255,.025);text-align:center}
+  .res-big .n{font-family:var(--serif);font-size:clamp(2.6rem,6vw,4rem);font-weight:800;background:linear-gradient(120deg,var(--gold-br),var(--emerald-br));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+  .res-big .l{color:var(--t-dark-mut);margin-top:.7rem;font-size:.95rem}
+  .res-cols{display:grid;grid-template-columns:1.3fr 1fr;gap:1.2rem}
+  .panel{border:1px solid var(--line-dark);border-radius:var(--r);padding:2rem;background:rgba(255,255,255,.025)}
+  .panel h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:1.4rem;display:flex;align-items:center;gap:.7rem}
+  .panel h3 .pin{width:8px;height:8px;border-radius:50%;background:var(--gold-br)}
+  .unis{display:grid;grid-template-columns:1fr 1fr;gap:.1rem}
+  .uni{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px dashed var(--line-dark);font-size:.92rem;gap:1rem}
+  .uni span:first-child{color:var(--t-dark-mut)}
+  .uni .c{font-family:var(--mono);font-weight:700;color:var(--emerald-br)}
+  .olymp{display:flex;flex-direction:column;gap:1rem}
+  .ol{display:flex;gap:1rem;align-items:flex-start}
+  .ol .v{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--gold-br);min-width:64px;line-height:1}
+  .ol .d{font-size:.9rem;color:var(--t-dark-mut)}
+  .scorebar{margin-top:1.2rem}
+  .scorebar .row{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem}
+  .scorebar .nm{width:130px;font-size:.86rem;color:var(--t-dark-mut)}
+  .scorebar .track{flex:1;height:10px;border-radius:100px;background:rgba(255,255,255,.06);overflow:hidden}
+  .scorebar .fill{height:100%;border-radius:100px;width:0;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+  .scorebar .f1{background:linear-gradient(90deg,var(--emerald),var(--emerald-br))}
+  .scorebar .f2{background:linear-gradient(90deg,var(--gold),var(--gold-br))}
+  .scorebar .val{font-family:var(--mono);font-weight:700;width:40px;text-align:right}
+  .res-note{margin-top:1.4rem;font-size:.84rem;color:var(--t-dark-mut);font-family:var(--mono);letter-spacing:.04em}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .ccards{display:flex;flex-direction:column;gap:.9rem}
+  .ccard{display:flex;align-items:center;gap:1.1rem;padding:1.2rem 1.4rem;border:1px solid var(--line-dark);border-radius:14px;transition:.3s;background:rgba(255,255,255,.02)}
+  .ccard:hover{border-color:var(--gold-br);transform:translateX(5px)}
+  .ccard .ci{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line-dark);color:var(--gold-br)}
+  .ccard .ct small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--t-dark-mut)}
+  .ccard .ct b{font-weight:600;font-size:1.02rem}
+  form{display:flex;flex-direction:column;gap:1rem;border:1px solid var(--line-dark);border-radius:var(--r);padding:2rem;background:rgba(255,255,255,.025)}
+  form h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:.3rem}
+  .fld label{display:block;font-size:.78rem;color:var(--t-dark-mut);margin-bottom:.4rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .fld input,.fld textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line-dark);border-radius:11px;padding:.85rem 1rem;color:var(--t-dark);font-family:var(--sans);font-size:.95rem;transition:.25s}
+  .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--emerald-br);background:rgba(0,0,0,.4)}
+  .fld textarea{resize:vertical;min-height:84px}
+  form button{margin-top:.4rem;justify-content:center;width:100%}
+  .form-ok{font-size:.85rem;color:var(--emerald-br);text-align:center;min-height:1.2em}
+
+  /* ---------- footer ---------- */
+  footer{padding:3rem 0;border-top:1px solid var(--line-dark);background:var(--ink)}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;color:var(--t-dark-mut);font-size:.85rem}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .navlinks{position:fixed;inset:0 0 0 auto;width:min(78vw,320px);flex-direction:column;justify-content:center;gap:1.6rem;background:var(--ink-2);border-left:1px solid var(--line-dark);transform:translateX(100%);transition:transform .4s;padding:2rem}
+    .navlinks.open{transform:none}
+    .burger{display:flex;z-index:60}
+    .hero-inner{grid-template-columns:1fr;text-align:center}
+    .hero .role{margin-left:auto;margin-right:auto}
+    .hero-cta,.hero-tiles{justify-content:center}
+    .eyebrow{justify-content:center}
+    .portrait-wrap{margin-top:1rem}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:none}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line-dark)}
+    .about-grid,.mat-grid,.prog-grid,.res-top,.res-cols,.contact-grid,.unis{grid-template-columns:1fr}
+    .scorebar .nm{width:104px}
+  }
+  @media(max-width:520px){
+    .hero-tiles .tile:nth-child(4){display:none}
+    .res-top{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">
+        <span class="mark"><small>1</small><span>С</span></span>
+        Соловков&nbsp;Д.&nbsp;А.
+      </a>
+      <div class="navlinks" id="menu">
+        <a href="#about">Обо мне</a>
+        <a href="#materials">Материалы</a>
+        <a href="#programs">Программы</a>
+        <a href="#results">Результаты</a>
+        <a href="#contacts">Контакты</a>
+        <a href="#contacts" class="btn btn-gold">Записаться</a>
+      </div>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="grid-tex"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow reveal">Биология · Химия · Подготовка в вуз</span>
+        <h1 class="reveal" style="transition-delay:.08s">Соловков<br>Дмитрий <em>Андреевич</em></h1>
+        <p class="role reveal" style="transition-delay:.16s">Кандидат биологических наук, учитель <b>высшей категории</b>. Готовлю абитуриентов к ЕГЭ и поступлению на медицинские, биологические и психологические специальности — стаж более 25 лет.</p>
+        <div class="hero-cta reveal" style="transition-delay:.24s">
+          <a href="#materials" class="btn btn-gold">Материалы и курсы →</a>
+          <a href="#results" class="btn btn-ghost">Результаты учеников</a>
+        </div>
+        <div class="hero-tiles reveal" style="transition-delay:.32s">
+          <div class="tile"><div class="num">6</div><div class="sym">C</div><div class="nm">Углерод</div></div>
+          <div class="tile"><div class="num">1</div><div class="sym">H</div><div class="nm">Водород</div></div>
+          <div class="tile"><div class="num">8</div><div class="sym">O</div><div class="nm">Кислород</div></div>
+          <div class="tile"><div class="num">7</div><div class="sym">N</div><div class="nm">Азот</div></div>
+        </div>
+      </div>
+      <div class="portrait-wrap reveal" style="transition-delay:.2s">
+        <div class="ring"><div class="dot"></div></div>
+        <div class="portrait">
+          <!-- Фото появится автоматически, как только файл assets/foto.jpg будет в папке -->
+          <img id="teacherPhoto" src="assets/foto.jpg" alt="Соловков Дмитрий Андреевич"
+               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%"
+               onerror="this.style.display='none';document.getElementById('phPlaceholder').style.display='grid'">
+          <div id="phPlaceholder" style="position:absolute;inset:0;display:none;place-items:center">
+            <div class="initials">СД</div>
+            <div class="ph-note">фото: assets/foto.jpg</div>
+          </div>
+        </div>
+        <div class="portrait-badge">25+<b>лет</b>опыта</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="n" data-target="270" data-suffix="+">0</div><div class="l">учеников поступили в вузы</div></div>
+    <div class="stat"><div class="n" data-target="35" data-suffix="+">0</div><div class="l">научных публикаций</div></div>
+    <div class="stat"><div class="n" data-target="100" data-suffix="">0</div><div class="l">баллов ЕГЭ у учеников</div></div>
+    <div class="stat"><div class="n" data-target="6" data-suffix="">0</div><div class="l">призёров финала ВсОШ</div></div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="block light" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">02 · Обо мне</span>
+      <h2>Наука, преподавание и&nbsp;четверть века практики</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>В 1996 году окончил биолого-химический факультет МПГУ им. В. И. Ленина и с тех пор преподаю биологию и химию — сейчас в московской школе.</p>
+        <p>Параллельно веду научную работу: автор более 35 публикаций в научных журналах и сборниках, 5 из них — на английском языке. Победитель грантов Нидерландского орнитологического союза и Российского фонда фундаментальных исследований.</p>
+        <p>Основное направление — подготовка абитуриентов к поступлению на биологические, медицинские и психологические специальности. Разработал собственные учебные пособия по биологии (6-е издание) и химии, по которым веду занятия.</p>
+      </div>
+      <div class="creds reveal" style="transition-delay:.1s">
+        <div class="cred"><div class="yr">1996</div><div class="ct"><b>МПГУ им. В. И. Ленина</b><span>Биолого-химический факультет</span></div></div>
+        <div class="cred"><div class="yr">2003</div><div class="ct"><b>Кандидат биологических наук</b><span>Специальность «Экология»</span></div></div>
+        <div class="cred"><div class="yr">25+</div><div class="ct"><b>Учитель высшей категории</b><span>Педагогический стаж более 25 лет</span></div></div>
+        <div class="cred"><div class="yr">2016</div><div class="ct"><b>Грант ПНП «Образование»</b><span>Лауреат приоритетного нацпроекта</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MATERIALS ===== -->
+<section class="block" id="materials">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="color:var(--gold-br)">03 · Материалы</span>
+      <h2>Теория, задания, медиатека и&nbsp;видеолекции</h2>
+      <p>Учебные материалы для самостоятельной подготовки и работы на занятиях. Всё в одном месте — выбирайте раздел.</p>
+    </div>
+    <div class="mat-grid">
+      <a class="mat" href="materialy.html?cat=him-zadaniya">
+        <span class="field">Химия</span>
+        <div class="ico">⚗</div>
+        <h3>Задания по химии</h3>
+        <div class="sub">~60 заданий по спецификатору ЕГЭ</div>
+        <div class="go">Открыть →</div>
+      </a>
+      <a class="mat" href="materialy.html?cat=bio-zadaniya">
+        <span class="field">Биология</span>
+        <div class="ico">✎</div>
+        <h3>Задания по биологии</h3>
+        <div class="sub">Все задания части 1 и части 2</div>
+        <div class="go">Открыть →</div>
+      </a>
+      <a class="mat" href="materialy.html?cat=bio-teoriya">
+        <span class="field">Биология</span>
+        <div class="ico">📖</div>
+        <h3>Теория</h3>
+        <div class="sub">Ботаника, зоология, анатомия, общая</div>
+        <div class="go">Открыть →</div>
+      </a>
+      <a class="mat" href="materialy.html?cat=mediateka">
+        <span class="field">Общее</span>
+        <div class="ico">🗂</div>
+        <h3>Медиатека</h3>
+        <div class="sub">Презентации и наглядные материалы</div>
+        <div class="go">Открыть →</div>
+      </a>
+      <a class="mat" href="materialy.html?cat=video">
+        <span class="field">Видео</span>
+        <div class="ico">▶</div>
+        <h3>Видеолекции</h3>
+        <div class="sub">Записи разборов и лекций</div>
+        <div class="go">Открыть →</div>
+      </a>
+      <a class="mat" href="#contacts" style="background:linear-gradient(160deg,rgba(199,154,77,.12),rgba(199,154,77,.02));border-color:rgba(199,154,77,.3)">
+        <span class="field">Запись</span>
+        <div class="ico" style="color:var(--gold-br)">★</div>
+        <h3>Занятия</h3>
+        <div class="sub">Индивидуальная подготовка к экзаменам</div>
+        <div class="go">Записаться →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAMS ===== -->
+<section class="block light" id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">04 · Программы</span>
+      <h2>Как устроена подготовка</h2>
+      <p>Два самостоятельных курса с продуманной структурой — от фундамента к сложным разделам.</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog bio reveal">
+        <div class="bar"></div>
+        <div class="label">Биология</div>
+        <h3>Система вместо зубрёжки</h3>
+        <p>Главная особенность — огромный объём фактического материала за 6–11 классы. Поэтому строим чёткий план ответа на каждый вопрос, чтобы быстро и точно воспроизводить материал на экзамене.</p>
+        <p>Курс состоит из четырёх разделов, самый сложный из которых — общая биология с её терминологией и абстрактными понятиями.</p>
+        <ul><li>Ботаника</li><li>Зоология</li><li>Анатомия</li><li>Общая биология</li></ul>
+      </div>
+      <div class="prog chem reveal" style="transition-delay:.1s">
+        <div class="bar"></div>
+        <div class="label">Химия</div>
+        <h3>От фундамента к элементам</h3>
+        <p>Начинаем с общей химии — это базовый раздел, где закладываются ключевые понятия. На нём же строится химия элементов. В ЕГЭ около 67% заданий приходится на общую и неорганическую химию.</p>
+        <p>Органическая химия (оставшиеся 33%) рассматривается отдельно — по сути это химия одного элемента, углерода, и его соединений.</p>
+        <ul><li>Общая химия</li><li>Химия элементов</li><li>Органическая химия</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULTS ===== -->
+<section class="block results" id="results">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="color:var(--gold-br)">05 · Результаты</span>
+      <h2>Цифры, которые говорят сами&nbsp;за&nbsp;себя</h2>
+      <p>Поступления в ведущие вузы страны, победы на олимпиадах и высокие баллы ЕГЭ за последние годы.</p>
+    </div>
+
+    <div class="res-top">
+      <div class="res-big reveal"><div class="n" data-target="270" data-suffix="+">0</div><div class="l">учеников поступили<br>в ведущие вузы</div></div>
+      <div class="res-big reveal" style="transition-delay:.08s"><div class="n" data-target="95" data-suffix="">0</div><div class="l">из них — в Сеченовский<br>университет</div></div>
+      <div class="res-big reveal" style="transition-delay:.16s"><div class="n" data-target="6" data-suffix="">0</div><div class="l">призёров и победителей<br>финала ВсОШ</div></div>
+    </div>
+
+    <div class="res-cols">
+      <div class="panel reveal">
+        <h3><span class="pin"></span>Поступления в вузы</h3>
+        <div class="unis">
+          <div class="uni"><span>Сеченовский ун-т (1 МГМУ)</span><span class="c">95</span></div>
+          <div class="uni"><span>МГУ им. Ломоносова</span><span class="c">49</span></div>
+          <div class="uni"><span>МГМСУ им. Евдокимова</span><span class="c">41</span></div>
+          <div class="uni"><span>РНИМУ им. Пирогова</span><span class="c">37</span></div>
+          <div class="uni"><span>РУДН</span><span class="c">9</span></div>
+          <div class="uni"><span>МПГУ / МГППУ</span><span class="c">10</span></div>
+          <div class="uni"><span>РГАУ-МСХА им. Тимирязева</span><span class="c">2</span></div>
+          <div class="uni"><span>РХТУ им. Менделеева</span><span class="c">3</span></div>
+        </div>
+        <div class="res-note">…а также НИУ ВШЭ, РУДН, МИРЭА, ВМА, РЭУ им. Плеханова и медвузы по всей стране.</div>
+      </div>
+
+      <div class="panel reveal" style="transition-delay:.1s">
+        <h3><span class="pin"></span>Олимпиады</h3>
+        <div class="olymp">
+          <div class="ol"><div class="v">6</div><div class="d">призёров и победителей <b>заключительного этапа</b> Всероссийской олимпиады школьников</div></div>
+          <div class="ol"><div class="v">50+</div><div class="d">призёров регионального этапа ВсОШ и Московской олимпиады</div></div>
+          <div class="ol"><div class="v">100+</div><div class="d">призёров муниципального этапа ВсОШ</div></div>
+          <div class="ol"><div class="v">25+</div><div class="d">призёров олимпиад I уровня: «Ломоносов», «Покори Воробьёвы горы», «Высшая проба»</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-cols" style="margin-top:1.2rem">
+      <div class="panel reveal">
+        <h3><span class="pin"></span>Лучшие баллы ЕГЭ · 2019–2021</h3>
+        <div class="scorebar">
+          <div class="row"><div class="nm">Химия (макс.)</div><div class="track"><div class="fill f2" data-w="100"></div></div><div class="val">100</div></div>
+          <div class="row"><div class="nm">Биология (макс.)</div><div class="track"><div class="fill f1" data-w="98"></div></div><div class="val">98</div></div>
+          <div class="row"><div class="nm">ДВИ МГУ (биол.)</div><div class="track"><div class="fill f1" data-w="100"></div></div><div class="val">100</div></div>
+        </div>
+        <div class="res-note">Сразу несколько 100-балльных результатов по химии и максимальные баллы на ДВИ МГУ.</div>
+      </div>
+      <div class="panel reveal" style="transition-delay:.1s;display:flex;flex-direction:column;justify-content:center">
+        <h3><span class="pin"></span>Стобалльники</h3>
+        <p style="color:var(--t-dark-mut);font-size:.95rem">За 2019–2021 годы ученики получили целый ряд результатов от 90 до 100 баллов — устойчиво высокий уровень из года в год, а не разовые успехи.</p>
+        <div class="hero-tiles" style="margin-top:1.4rem">
+          <div class="tile" style="min-width:64px"><div class="num">ЕГЭ</div><div class="sym" style="font-size:1.3rem">100</div><div class="nm">химия</div></div>
+          <div class="tile" style="min-width:64px"><div class="num">ЕГЭ</div><div class="sym" style="font-size:1.3rem">98</div><div class="nm">биология</div></div>
+          <div class="tile" style="min-width:64px"><div class="num">ДВИ</div><div class="sym" style="font-size:1.3rem">100</div><div class="nm">МГУ</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section class="block" id="contacts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="color:var(--gold-br)">06 · Контакты</span>
+      <h2>Запишитесь на&nbsp;занятие</h2>
+      <p>Свяжитесь удобным способом или оставьте заявку — отвечу в ближайшее время.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="ccards reveal">
+        <a class="ccard" href="tel:+79164638149">
+          <div class="ci">☎</div>
+          <div class="ct"><small>Телефон</small><b>+7 916 463-81-49</b></div>
+        </a>
+        <a class="ccard" href="mailto:solovkov@mail.ru">
+          <div class="ci">✉</div>
+          <div class="ct"><small>E-mail</small><b>solovkov@mail.ru</b></div>
+        </a>
+        <a class="ccard" href="https://vk.com/id115124092" target="_blank" rel="noopener">
+          <div class="ci">VK</div>
+          <div class="ct"><small>ВКонтакте</small><b>vk.com/id115124092</b></div>
+        </a>
+        <a class="ccard" href="https://profi.ru/repetitor/biology/?seamless=1&tabName=PROFILES&profileId=SolovkovDA&profileTabName=reviews&fromSection=page_listing" target="_blank" rel="noopener">
+          <div class="ci">★</div>
+          <div class="ct"><small>Отзывы</small><b>Анкета на Profi.ru</b></div>
+        </a>
+      </div>
+      <form id="leadForm" class="reveal" style="transition-delay:.1s">
+        <h3>Оставить заявку</h3>
+        <div class="fld"><label>Ваше имя</label><input type="text" id="f-name" placeholder="Иван Иванов" required /></div>
+        <div class="fld"><label>E-mail или телефон</label><input type="text" id="f-contact" placeholder="Как с вами связаться" required /></div>
+        <div class="fld"><label>Комментарий</label><textarea id="f-msg" placeholder="Предмет, класс, цель подготовки…"></textarea></div>
+        <button type="submit" class="btn btn-gold">Отправить заявку →</button>
+        <div class="form-ok" id="formOk"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Соловков Дмитрий Андреевич · преподаватель биологии и химии</div>
+    <div style="font-family:var(--mono);font-size:.78rem;opacity:.7">Подготовка к ЕГЭ и поступлению в вуз</div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // sticky header
+  const hdr = document.getElementById('hdr');
+  addEventListener('scroll', () => hdr.classList.toggle('stuck', scrollY > 30));
+
+  // mobile menu
+  const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // animated counters
+  const animateNum = (el) => {
+    const target = +el.dataset.target, suffix = el.dataset.suffix || '';
+    const dur = 1600, start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + (p === 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const numIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { animateNum(e.target); numIO.unobserve(e.target); } });
+  }, { threshold: .6 });
+  document.querySelectorAll('[data-target]').forEach(el => numIO.observe(el));
+
+  // score bars
+  const barIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.width = e.target.dataset.w + '%'; barIO.unobserve(e.target); } });
+  }, { threshold: .6 });
+  document.querySelectorAll('.fill').forEach(el => barIO.observe(el));
+
+  // material card spotlight
+  document.querySelectorAll('.mat').forEach(card => {
+    card.addEventListener('mousemove', (ev) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+    });
+  });
+
+  // lead form -> opens mail client prefilled (works without a backend)
+  document.getElementById('leadForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim();
+    const contact = document.getElementById('f-contact').value.trim();
+    const msg = document.getElementById('f-msg').value.trim();
+    const body = `Имя: ${name}%0D%0AКонтакт: ${contact}%0D%0AСообщение: ${msg}`;
+    window.location.href = `mailto:solovkov@mail.ru?subject=${encodeURIComponent('Заявка с сайта — ' + name)}&body=${body}`;
+    document.getElementById('formOk').textContent = 'Открываем почту… Если ничего не произошло, напишите на solovkov@mail.ru';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Материалы — Соловков Д. А.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0a1611;--ink-2:#0f2018;--forest:#13362a;
+    --emerald:#2e8a66;--emerald-br:#46c096;--gold:#c79a4d;--gold-br:#e3bd72;
+    --paper:#fbf8f0;--line:rgba(255,255,255,.10);
+    --t:#eef3ee;--t-mut:#9fb6aa;
+    --serif:"Playfair Display",Georgia,serif;--sans:"Golos Text",sans-serif;--mono:"JetBrains Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--ink);color:var(--t);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+  ::selection{background:var(--gold);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1100px,92vw);margin:0 auto}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(10,22,17,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+  .brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-weight:700;font-size:1.02rem}
+  .brand .mark{width:36px;height:36px;border:1px solid var(--gold);border-radius:9px;display:grid;place-items:center;font-family:var(--mono);color:var(--gold-br);position:relative;background:rgba(199,154,77,.07)}
+  .brand .mark span{font-weight:700;font-size:.95rem}
+  .brand .mark small{position:absolute;top:3px;left:5px;font-size:.4rem;opacity:.7}
+  .back{font-size:.86rem;color:var(--t-mut);display:flex;align-items:center;gap:.5rem;transition:color .25s}
+  .back:hover{color:var(--gold-br)}
+
+  /* page intro */
+  .intro{padding:3.5rem 0 2rem;position:relative;overflow:hidden}
+  .intro .glow{position:absolute;width:480px;height:480px;border-radius:50%;filter:blur(90px);background:radial-gradient(circle,rgba(46,138,102,.4),transparent 70%);top:-200px;right:-100px;opacity:.6}
+  .intro .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-br);display:inline-flex;align-items:center;gap:.7em}
+  .intro .eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+  .intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:1rem 0 .4rem;position:relative}
+  .intro p{color:var(--t-mut);position:relative}
+
+  /* tabs */
+  .tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin:2rem 0 1.4rem}
+  .tab{font-family:var(--sans);font-size:.88rem;font-weight:500;cursor:pointer;padding:.6rem 1.1rem;border-radius:100px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--t-mut);transition:.25s;display:flex;align-items:center;gap:.5rem}
+  .tab .cnt{font-family:var(--mono);font-size:.66rem;opacity:.7}
+  .tab:hover{color:var(--t);border-color:var(--emerald-br)}
+  .tab.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+  .tab.active .cnt{opacity:.8}
+
+  /* search */
+  .toolbar{display:flex;gap:1rem;align-items:center;margin-bottom:2rem;flex-wrap:wrap}
+  .search{flex:1;min-width:220px;position:relative}
+  .search input{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem .8rem 2.6rem;color:var(--t);font-family:var(--sans);font-size:.95rem;transition:.25s}
+  .search input:focus{outline:none;border-color:var(--emerald-br);background:rgba(0,0,0,.4)}
+  .search svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);opacity:.5}
+  .sec-meta{font-family:var(--mono);font-size:.74rem;color:var(--t-mut);letter-spacing:.04em}
+
+  /* groups + items */
+  .group{margin-bottom:2.4rem}
+  .group h2{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;padding-bottom:.7rem;border-bottom:1px solid var(--line)}
+  .group h2 .pin{width:9px;height:9px;border-radius:50%;background:var(--gold-br);flex:none}
+  .group.emerald h2 .pin{background:var(--emerald-br)}
+  .items{display:grid;gap:.6rem}
+  .item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.03),rgba(255,255,255,0));transition:.25s}
+  .item:hover{border-color:var(--gold-br);transform:translateX(4px);background:rgba(255,255,255,.05)}
+  .item .badge{font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.06em;padding:.4rem .5rem;border-radius:7px;border:1px solid var(--line);color:var(--gold-br);flex:none;min-width:46px;text-align:center}
+  .item.bio .badge{color:var(--emerald-br)}
+  .item .txt{flex:1;min-width:0}
+  .item .txt b{font-weight:500;font-size:.98rem;display:block;line-height:1.35}
+  .item .txt small{color:var(--t-mut);font-size:.82rem;font-style:italic}
+  .item .dl{flex:none;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-br);display:flex;align-items:center;gap:.4rem;transition:gap .25s;white-space:nowrap}
+  .item:hover .dl{gap:.7rem}
+
+  .empty{padding:2.5rem;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--t-mut)}
+  .empty .big{font-family:var(--serif);font-size:1.3rem;color:var(--t);margin-bottom:.4rem}
+  .empty a{color:var(--gold-br);border-bottom:1px solid currentColor}
+
+  .noresult{padding:3rem;text-align:center;color:var(--t-mut)}
+
+  footer{padding:3rem 0;border-top:1px solid var(--line);margin-top:3rem;color:var(--t-mut);font-size:.84rem;text-align:center}
+  footer a{color:var(--gold-br)}
+  @media(max-width:640px){
+    .item{flex-wrap:wrap}
+    .item .dl{width:100%;justify-content:flex-end}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="index.html"><span class="mark"><small>1</small><span>С</span></span>Соловков&nbsp;Д.&nbsp;А.</a>
+      <a class="back" href="index.html">← На главную</a>
+    </nav>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="glow"></div>
+  <div class="wrap">
+    <span class="eyebrow">Учебные материалы</span>
+    <h1 id="secTitle">Материалы</h1>
+    <p id="secSub">Теория, задания, презентации и видео для подготовки</p>
+    <div class="tabs" id="tabs"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input id="search" type="text" placeholder="Поиск по материалам…" />
+    </div>
+    <div class="sec-meta" id="secMeta"></div>
+  </div>
+  <div id="content"></div>
+</div>
+
+<footer class="wrap">
+  © <span id="yr"></span> Соловков Дмитрий Андреевич ·
+  материалами управляет учитель через файл <a href="redaktor.html">редактора</a>
+</footer>
+
+<script src="materialy.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const DATA = (window.MATERIALY && window.MATERIALY.sections) || [];
+  const tabsEl = document.getElementById('tabs');
+  const contentEl = document.getElementById('content');
+  const searchEl = document.getElementById('search');
+  let current = 0, query = '';
+
+  // pick section from ?cat=
+  const params = new URLSearchParams(location.search);
+  const cat = params.get('cat');
+  if (cat){ const i = DATA.findIndex(s => s.id === cat); if (i >= 0) current = i; }
+
+  const countItems = s => s.groups.reduce((n,g)=>n+g.items.length,0);
+  const fileBadge = url => {
+    const u = (url||'').toLowerCase();
+    if (u.endsWith('.docx')||u.endsWith('.doc')) return 'DOC';
+    if (u.endsWith('.pdf')) return 'PDF';
+    if (u.endsWith('.ppt')||u.endsWith('.pptx')) return 'PPT';
+    if (u.includes('youtu')||u.includes('rutube')||u.includes('vk.com/video')) return '▶';
+    return 'ОТКР';
+  };
+
+  function renderTabs(){
+    tabsEl.innerHTML = '';
+    DATA.forEach((s,i)=>{
+      const b = document.createElement('button');
+      b.className = 'tab' + (i===current?' active':'');
+      b.innerHTML = `${s.icon||''} ${s.title} <span class="cnt">${countItems(s)}</span>`;
+      b.onclick = ()=>{ current=i; query=''; searchEl.value=''; render(); history.replaceState(null,'','?cat='+s.id); };
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function render(){
+    renderTabs();
+    const s = DATA[current];
+    document.getElementById('secTitle').textContent = s.title;
+    document.getElementById('secSub').textContent = s.subtitle || '';
+    const total = countItems(s);
+    document.getElementById('secMeta').textContent = total ? (total + ' материалов') : '';
+    const accentEmerald = s.accent === 'emerald';
+
+    let html = '';
+    let shown = 0;
+    s.groups.forEach(g=>{
+      const items = g.items.filter(it => !query || it.t.toLowerCase().includes(query) || (it.note||'').toLowerCase().includes(query));
+      if (query && items.length===0) return;
+      html += `<div class="group ${accentEmerald?'emerald':''}"><h2><span class="pin"></span>${g.name}</h2>`;
+      if (items.length===0){
+        html += `<div class="empty"><div class="big">Раздел наполняется</div>
+          Материалы появятся здесь. Добавить их можно через <a href="redaktor.html">редактор</a> — без программирования.</div>`;
+      } else {
+        html += '<div class="items">';
+        items.forEach(it=>{
+          shown++;
+          html += `<a class="item ${accentEmerald?'bio':''}" href="${it.url}" target="_blank" rel="noopener">
+            <span class="badge">${fileBadge(it.url)}</span>
+            <span class="txt"><b>${it.t}</b>${it.note?`<small>${it.note}</small>`:''}</span>
+            <span class="dl">Открыть →</span>
+          </a>`;
+        });
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+    if (query && shown===0) html = `<div class="noresult">По запросу «${query}» ничего не найдено.</div>`;
+    contentEl.innerHTML = html;
+  }
+
+  searchEl.addEventListener('input', e=>{ query = e.target.value.trim().toLowerCase(); render(); });
+  render();
+</script>
+</body>
+</html>
